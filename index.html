@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#06c755">
+  <title>chino-liff</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script defer src="https://static.line-scdn.net/liff/edge/versions/2.11.1/sdk.js"></script>
+  <script defer src="./app.js"></script>
+</head>
+<body>
+  <main class="app-shell">
+    <section class="hero" aria-labelledby="app-title">
+      <div class="brand-mark" aria-hidden="true">C</div>
+      <div>
+        <h1 id="app-title">chino-liff</h1>
+        <p id="statusText">正在準備 LIFF 連線...</p>
+      </div>
+    </section>
+
+    <form id="content" class="panel" novalidate>
+      <div class="field">
+        <label for="type">訊息類型</label>
+        <select id="type" name="type" required>
+          <option value="choose" disabled selected>選擇要發送的內容</option>
+          <option value="profile">個人資料卡片</option>
+          <option value="text">文字</option>
+          <option value="image">圖片</option>
+          <option value="video">影片</option>
+          <option value="audio">音訊</option>
+          <option value="sticker">貼圖</option>
+          <option value="stickerimage">貼圖預覽圖片</option>
+          <option value="messages">Messages JSON</option>
+          <option value="messagesUrl">Messages JSON URL</option>
+          <option value="scanQr">掃描 QR Code</option>
+          <option value="liffToken">取得 LIFF token</option>
+          <option value="genToken">產生 LINE token</option>
+        </select>
+      </div>
+
+      <div id="dynamicFields" class="dynamic-fields" aria-live="polite"></div>
+
+      <label class="switch-row">
+        <input type="checkbox" id="share" name="share">
+        <span>使用分享選擇器</span>
+      </label>
+
+      <div id="feedback" class="feedback" role="status" aria-live="polite"></div>
+
+      <div class="actions">
+        <button type="button" id="primaryAction" class="button primary">送出訊息</button>
+        <button type="button" id="secondaryAction" class="button secondary" hidden>登出</button>
+      </div>
+    </form>
+  </main>
+</body>
+</html>
