@@ -32,19 +32,25 @@
 
 ## LIFF 設定
 
-預設 LIFF ID 寫在 `app.js`：
+預設 LIFF ID 已設定為：
 
-```js
-const DEFAULT_LIFF_ID = "1657022499-njBkN1k3";
+```text
+2009929108-vOiudUbo
 ```
 
-如果要使用自己的 LIFF App，可以修改這個值，或在網址後面加上：
+如果要暫時使用其他 LIFF App，可以直接在頁面輸入 LIFF ID，或在網址後面加上：
 
 ```text
 ?liffId=你的_LIFF_ID
 ```
 
 LINE Developers 後台的 LIFF Endpoint URL 請設定為 GitHub Pages 發佈後的網址。
+
+```text
+https://talkouki89.github.io/chino-liff/
+```
+
+如果 LINE Developers 後台仍然設定成舊網址，LINE 會依舊的 LIFF App 設定跳轉，導致初始化失敗或回到原本的 LIFF。
 
 ## 除錯模式
 

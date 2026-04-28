@@ -1,10 +1,11 @@
 (function () {
   "use strict";
 
-  const DEFAULT_LIFF_ID = "1657022499-njBkN1k3";
+  const DEFAULT_LIFF_ID = "2009929108-vOiudUbo";
+  const LIFF_ID_STORAGE_KEY = "chino-liff-id";
   const params = new URLSearchParams(window.location.search);
   const state = {
-    liffId: getParam("liffId") || DEFAULT_LIFF_ID,
+    liffId: getParam("liffId") || localStorage.getItem(LIFF_ID_STORAGE_KEY) || DEFAULT_LIFF_ID,
     ready: false,
     loggedIn: false,
     inClient: false,
@@ -53,6 +54,7 @@
   }
 
   function bindEvents() {
+    byId("liffIdInput").addEventListener("change", applyLiffIdFromInput);
     byId("type").addEventListener("change", (event) => {
       renderFields(event.target.value);
       clearFeedback();
@@ -62,6 +64,11 @@
   }
 
   function hydrateFromQuery() {
+    if (state.liffId) {
+      byId("liffIdInput").value = state.liffId;
+      localStorage.setItem(LIFF_ID_STORAGE_KEY, state.liffId);
+    }
+
     const type = getParam("type");
     if (type && byId("type").querySelector(`option[value="${cssEscape(type)}"]`)) {
       byId("type").value = type;
@@ -87,6 +94,13 @@
   }
 
   async function initLiff() {
+    if (!state.liffId) {
+      byId("statusText").textContent = "請先填入 LINE Developers 的 LIFF ID。";
+      byId("primaryAction").textContent = "套用 LIFF ID";
+      showFeedback("請將 LIFF Endpoint URL 設為目前的 GitHub Pages 網址，避免 LINE 跳回舊 LIFF。");
+      return;
+    }
+
     try {
       setBusy(true, "正在連線到 LINE LIFF...");
       await liff.init({ liffId: state.liffId });
@@ -111,7 +125,9 @@
       }
     } catch (error) {
       console.error(error);
-      showError("LIFF 初始化失敗，請確認 LIFF ID 或網路狀態。");
+      state.ready = false;
+      byId("primaryAction").textContent = "重新套用 LIFF ID";
+      showError("LIFF 初始化失敗。請確認 LIFF ID 正確，且 LINE Developers 的 Endpoint URL 已設為這個 GitHub Pages 網址。");
     } finally {
       setBusy(false);
     }
@@ -129,6 +145,10 @@
   }
 
   async function handlePrimaryAction() {
+    if (!state.liffId || !state.ready) {
+      applyLiffIdFromInput();
+      return;
+    }
     if (!state.ready) return;
     if (!state.loggedIn) {
       loginLiff();
@@ -356,6 +376,19 @@
 
   function loginLiff() {
     if (!state.loggedIn) liff.login();
+  }
+
+  function applyLiffIdFromInput() {
+    const liffId = byId("liffIdInput").value.trim();
+    if (!liffId) {
+      showError("請先填入 LIFF ID。");
+      return;
+    }
+
+    localStorage.setItem(LIFF_ID_STORAGE_KEY, liffId);
+    const nextUrl = new URL(window.location.href);
+    nextUrl.searchParams.set("liffId", liffId);
+    window.location.replace(nextUrl.toString());
   }
 
   function logoutLiff() {
